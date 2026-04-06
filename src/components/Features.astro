@@ -1,0 +1,44 @@
+---
+const features = [
+  {
+    title: 'Ultra Rápido',
+    description: 'Optimizado para velocidad y rendimiento. Construido con las últimas tecnologías.',
+    icon: '<svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>',
+    gradient: 'from-blue-500 to-purple-600'
+  },
+  {
+    title: 'Seguro por Diseño',
+    description: 'Seguridad de nivel empresarial integrada en cada capa.',
+    icon: '<svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>',
+    gradient: 'from-emerald-500 to-teal-600'
+  },
+  {
+    title: 'Pixel Perfect',
+    description: 'Atención meticulosa al detalle. Cada pixel importa.',
+    icon: '<svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>',
+    gradient: 'from-orange-500 to-red-600'
+  },
+];
+---
+
+<section id="caracteristicas" class="py-16 sm:py-24 md:py-32 px-4 sm:px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-10 sm:mb-16">
+      <span class="text-xs sm:text-sm font-bold text-emerald-400 uppercase tracking-widest">Características</span>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mt-3 sm:mt-4 mb-3 sm:mb-4 text-white">Todo lo que necesitas</h2>
+      <p class="text-sm sm:text-base md:text-lg text-gray-400 max-w-xl mx-auto px-2">
+        Herramientas potentes diseñadas para acelerar tu flujo de trabajo.
+      </p>
+    </div>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      {features.map((feature, index) => (
+        <div class="group p-5 sm:p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300 hover:-translate-y-1">
+          <div class={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br ${feature.gradient} flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300`} set:html={feature.icon} />
+          <h3 class="text-lg sm:text-xl font-bold mb-2 sm:mb-3 text-white">{feature.title}</h3>
+          <p class="text-sm sm:text-base text-gray-400 leading-relaxed">{feature.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,115 @@
+---
+---
+
+<div id="loading-screen" class="loading-screen">
+  <div class="relative">
+    <div class="loading-glow"></div>
+    <div class="relative">
+      <span class="loading-letter">K</span>
+      <div class="loading-bar"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #080812;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.5s ease-out;
+  }
+
+  .loading-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .loading-screen.fade-out {
+    animation: fadeOut 0.5s ease-out forwards;
+  }
+
+  .loading-glow {
+    position: absolute;
+    inset: 0;
+    filter: blur(100px);
+    background: radial-gradient(circle, rgba(0, 229, 160, 0.2) 0%, transparent 70%);
+    animation: pulse 2s ease-in-out infinite;
+    transform: scale(1.5);
+  }
+
+  .loading-letter {
+    display: block;
+    font-size: 8rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 0 40px rgba(0, 229, 160, 0.3);
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  .loading-bar {
+    position: absolute;
+    bottom: -16px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00E5A0, transparent);
+    animation: slide 1.5s ease-in-out infinite;
+  }
+
+  @keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1.5); }
+    50% { opacity: 0.8; transform: scale(1.6); }
+  }
+
+  @keyframes glow {
+    0% { text-shadow: 0 0 30px rgba(0, 229, 160, 0.2); }
+    100% { text-shadow: 0 0 50px rgba(0, 229, 160, 0.4); }
+  }
+
+  @keyframes slide {
+    0% { transform: translateX(-100%); }
+    50% { transform: translateX(0); }
+    100% { transform: translateX(100%); }
+  }
+
+  @media (min-width: 768px) {
+    .loading-letter {
+      font-size: 10rem;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function() {
+    const STORAGE_KEY = 'korvexa_loaded';
+    const DURATION = 3000;
+
+    function hideLoader() {
+      const screen = document.getElementById('loading-screen');
+      if (screen) {
+        screen.classList.add('hidden');
+        setTimeout(() => {
+          screen.style.display = 'none';
+        }, 500);
+      }
+    }
+
+    if (!sessionStorage.getItem(STORAGE_KEY)) {
+      sessionStorage.setItem(STORAGE_KEY, 'true');
+      
+      setTimeout(hideLoader, DURATION);
+    } else {
+      hideLoader();
+    }
+  })();
+</script>

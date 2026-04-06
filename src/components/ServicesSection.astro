@@ -1,0 +1,150 @@
+---
+/**
+ * ServicesSection Component
+ * Sección de servicios principales de Korvexa
+ */
+
+const services = [
+  {
+    id: 'apps-web',
+    title: 'Apps Web',
+    subtitle: 'Aplicaciones web modernas',
+    description: 'Desarrollamos aplicaciones web personalizadas con las últimas tecnologías. Interfaces intuitivas, alto rendimiento y escalabilidad para tu negocio.',
+    icon: 'code',
+    features: ['React / Next.js', 'Astro / Node.js', 'APIs REST & GraphQL', 'Bases de datos'],
+    href: '/servicios/apps-web',
+    color: 'emerald'
+  },
+  {
+    id: 'consulta-gratuita',
+    title: 'Consulta Gratuita',
+    subtitle: 'Asesoría sin costo',
+    description: 'Obtén una asesoría personalizada gratuita. Analizamos tu proyecto, te orientamos sobre las mejores soluciones y definimos juntos el camino a seguir.',
+    icon: 'chat',
+    features: ['Análisis de proyecto', 'Recomendaciones', 'Presupuesto inicial', 'Sin compromiso'],
+    href: '/servicios/consulta-gratuita',
+    color: 'purple'
+  },
+  {
+    id: 'bots-ia',
+    title: 'Bots con IA',
+    subtitle: 'Automatización inteligente',
+    description: 'Implementamos chatbots y bots personalizados potenciados con inteligencia artificial. Automatiza tareas, mejora la atención y escala tu negocio.',
+    icon: 'bot',
+    features: ['GPT & Claude', 'Procesamiento de lenguaje', 'Integración WhatsApp', 'Machine Learning'],
+    href: '/servicios/bots-ia',
+    color: 'blue'
+  }
+];
+
+const colorClasses = {
+  emerald: {
+    gradient: 'from-emerald-500/20 to-emerald-500/5',
+    border: 'border-emerald-500/30',
+    icon: 'bg-emerald-500/20 text-emerald-400',
+    hover: 'hover:border-emerald-500/60',
+    badge: 'bg-emerald-500/10 text-emerald-400'
+  },
+  purple: {
+    gradient: 'from-purple-500/20 to-purple-500/5',
+    border: 'border-purple-500/30',
+    icon: 'bg-purple-500/20 text-purple-400',
+    hover: 'hover:border-purple-500/60',
+    badge: 'bg-purple-500/10 text-purple-400'
+  },
+  blue: {
+    gradient: 'from-blue-500/20 to-blue-500/5',
+    border: 'border-blue-500/30',
+    icon: 'bg-blue-500/20 text-blue-400',
+    hover: 'hover:border-blue-500/60',
+    badge: 'bg-blue-500/10 text-blue-400'
+  }
+};
+---
+
+<section id="servicios" class="py-20 sm:py-28 relative">
+  <div class="absolute inset-0 bg-gradient-to-b from-[#080812] via-[#0a0a15] to-[#080812]"></div>
+  
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-16 sm:mb-20">
+      <span class="inline-block px-4 py-1.5 text-xs sm:text-sm font-medium bg-white/5 border border-white/10 rounded-full text-gray-400 mb-6">
+        Nuestros Servicios
+      </span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
+        Soluciones <span class="bg-gradient-to-r from-emerald-400 to-purple-500 bg-clip-text text-transparent">digitales</span> para tu éxito
+      </h2>
+      <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto">
+        Transformamos tus ideas en realidades digitales con tecnología de vanguardia y un equipo experimentado.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+      {services.map((service) => {
+        const colors = colorClasses[service.color as keyof typeof colorClasses];
+        return (
+          <article class="group relative">
+            <div class={`absolute inset-0 bg-gradient-to-br ${colors.gradient} rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl`}></div>
+            
+            <div class={`relative h-full p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-white/5 backdrop-blur-sm border ${colors.border} ${colors.hover} transition-all duration-500 flex flex-col`}>
+              <div class="flex items-center gap-4 mb-6">
+                <div class={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl ${colors.icon} flex items-center justify-center`}>
+                  {service.icon === 'code' && (
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                    </svg>
+                  )}
+                  {service.icon === 'chat' && (
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                  )}
+                  {service.icon === 'bot' && (
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                  )}
+                </div>
+                <div>
+                  <span class={`inline-block px-2.5 py-0.5 text-xs font-medium rounded-full ${colors.badge} mb-1`}>
+                    {service.subtitle}
+                  </span>
+                  <h3 class="text-xl sm:text-2xl font-bold text-white">
+                    {service.title}
+                  </h3>
+                </div>
+              </div>
+
+              <p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-6 flex-grow">
+                {service.description}
+              </p>
+
+              <div class="flex flex-wrap gap-2 mb-6">
+                {service.features.map(feature => (
+                  <span class="px-3 py-1 text-xs sm:text-sm bg-white/5 border border-white/10 rounded-full text-gray-300">
+                    {feature}
+                  </span>
+                ))}
+              </div>
+
+              <a 
+                href={service.href}
+                class={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300 ${
+                  service.color === 'emerald' 
+                    ? 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 border border-emerald-500/30 hover:border-emerald-500/50' 
+                    : service.color === 'purple'
+                    ? 'bg-purple-500/20 text-purple-400 hover:bg-purple-500/30 border border-purple-500/30 hover:border-purple-500/50'
+                    : 'bg-blue-500/20 text-blue-400 hover:bg-blue-500/30 border border-blue-500/30 hover:border-blue-500/50'
+                } group/link`}
+              >
+                <span>Más información</span>
+                <svg class="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

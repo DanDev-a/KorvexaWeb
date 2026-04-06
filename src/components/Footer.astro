@@ -1,0 +1,89 @@
+---
+/**
+ * Footer Component
+ * Footer profesional con información de la empresa y redes sociales
+ */
+
+import { config } from '../config';
+
+const currentYear = new Date().getFullYear();
+
+const services = [
+  { label: 'Apps Web', href: '/servicios/apps-web' },
+  { label: 'Bots con IA', href: '/servicios/bots-ia' },
+  { label: 'Consulta Gratuita', href: '/servicios/consulta-gratuita' }
+];
+
+const company = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Nosotros', href: '/#nosotros' },
+  { label: 'Servicios', href: '/servicios' },
+  { label: 'Contacto', href: '/#contacto' }
+];
+---
+
+<footer class="py-16 sm:py-20 border-t border-white/10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-12">
+      <div class="lg:col-span-2">
+        <a href="/" class="inline-block text-2xl font-bold text-white mb-4">
+          Korvexa<span class="text-emerald-400">.</span>
+        </a>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6 max-w-sm">
+          Construyendo soluciones digitales desde El Alto, Bolivia. Transformamos ideas en experiencias que inspiran y conectan.
+        </p>
+        <div class="flex items-center gap-3">
+          {config.socials.map(social => (
+            <a 
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-10 h-10 flex items-center justify-center bg-white/5 border border-white/10 rounded-lg text-gray-400 hover:text-white hover:bg-emerald-500/10 hover:border-emerald-500/30 transition-all duration-300"
+              aria-label={social.name}
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d={social.icon}/>
+              </svg>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold mb-4">Servicios</h4>
+        <ul class="space-y-3">
+          {services.map(item => (
+            <li>
+              <a href={item.href} class="text-gray-400 hover:text-emerald-400 transition-colors text-sm">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold mb-4">Empresa</h4>
+        <ul class="space-y-3">
+          {company.map(item => (
+            <li>
+              <a href={item.href} class="text-gray-400 hover:text-emerald-400 transition-colors text-sm">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-gray-500 text-sm">
+        © {currentYear} Korvexa Labs. Todos los derechos reservados.
+      </p>
+      <div class="flex items-center gap-6">
+        <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">Privacidad</a>
+        <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">Términos</a>
+      </div>
+    </div>
+  </div>
+</footer>
